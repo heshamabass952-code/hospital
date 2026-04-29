@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستشفى الأمل - Hope Hospital</title>
+    
+    <!-- Bootstrap 5 RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library CSS for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #177c8a;
+            --primary-hover: #13636e;
+            --secondary: #c8a97e;
+            --secondary-hover: #b3956a;
+            --danger: #d33144;
+            --darkbg: #144c5a;
+        }
+        
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: #f8fafc;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Custom Utilities */
+        .text-primary-custom { color: var(--primary) !important; }
+        .bg-primary-custom { background-color: var(--primary) !important; color: white; }
+        .text-secondary-custom { color: var(--secondary) !important; }
+        .bg-secondary-custom { background-color: var(--secondary) !important; color: white; }
+        .bg-danger-custom { background-color: var(--danger) !important; color: white; }
+        
+        .btn-primary-custom {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        .btn-primary-custom:hover {
+            background-color: var(--primary-hover);
+            color: white;
+        }
+        
+        .btn-secondary-custom {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+        }
+        .btn-secondary-custom:hover {
+            background-color: var(--secondary-hover);
+            color: white;
+        }
+
+        /* 3D Global Effects */
+        .btn-3d {
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 0px rgba(0,0,0,0.3) !important;
+            transform: translateY(0);
+            border: none !important;
+        }
+        .btn-3d:active {
+            transform: translateY(4px) !important;
+            box-shadow: 0 2px 0px rgba(0,0,0,0.3) !important;
+        }
+        
+        .floating-element {
+            animation: float3d 4s ease-in-out infinite;
+        }
+        @keyframes float3d {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .card-3d-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .card-3d-hover:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
+            box-shadow: 15px 20px 30px rgba(0,0,0,0.15);
+        }
+        
+        .text-3d {
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2), 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        /* Navbar */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding-top: 15px;
+            padding-bottom: 15px;
+        }
+        
+        /* Navbar Links */
+        .nav-link {
+            font-weight: 700;
+            color: #495057;
+            margin: 0 5px;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            background-color: rgba(23, 124, 138, 0.08);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 80%;
+        }
+
+        /* Dropdown Animation and Hover Effect */
+        @media all and (min-width: 992px) {
+            .navbar .nav-item.dropdown:hover .dropdown-menu {
+                display: block;
+                visibility: visible;
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .navbar .dropdown-menu {
+                display: block;
+                visibility: hidden;
+                opacity: 0;
+                transform: translateY(15px);
+                transition: all 0.3s ease-in-out;
+                margin-top: 0;
+            }
+        }
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            padding: 10px 0;
+        }
+        .dropdown-item {
+            font-weight: 600;
+            color: #495057;
+            transition: all 0.3s ease;
+        }
+        .dropdown-item:hover {
+            background-color: rgba(23, 124, 138, 0.08);
+            color: var(--primary);
+            padding-right: 25px !important;
+        }
+
+        /* Action Buttons in Navbar */
+        .nav-action-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .nav-action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .nav-action-btn:hover::before {
+            width: 100%;
+        }
+        
+        .nav-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(20, 76, 90, 0.7), rgba(20, 76, 90, 0.7)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Typing cursor */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background-color: var(--secondary);
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+        .trust-item {
+            transition: transform 0.3s ease;
+        }
+        .trust-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Flip Card Effect for Services */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 400px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .flip-card-front {
+            background-color: #fff;
+        }
+        .flip-card-front img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .flip-card-front-content {
+            padding: 25px 20px;
+        }
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--primary), var(--darkbg));
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(23, 124, 138, 0.85), rgba(23, 124, 138, 0.85)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--secondary);
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            background: #fff;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border: 1px solid #f1f1f1;
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+        }
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(23, 124, 138, 0.2);
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--darkbg);
+            color: #d1d5db;
+            padding: 70px 0 20px;
+        }
+        .footer a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer a:hover {
+            color: var(--secondary);
+            padding-right: 5px;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white sticky-top">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#" data-aos="fade-left">
+                <i class="fa-solid fa-heart-pulse fs-1 text-primary-custom"></i>
+                <div class="d-flex flex-column lh-1">
+                    <span class="fs-3 fw-bolder text-primary-custom">الأمل</span>
+                    <span class="fs-6 fw-semibold text-muted mt-1" style="font-size: 0.75rem !important;">مستشفى الأمل - Hope Hospital</span>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Links -->
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav" data-aos="fade-down" data-aos-delay="100">
+                    <li class="nav-item"><a class="nav-link active text-secondary-custom" href="#">الرئيسية</a></li>
+                    
+                    <!-- Services Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            خدماتنا
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="servicesDropdown">
+                            <li><a class="dropdown-item py-2" href="index.html#services"><i class="fa-solid fa-notes-medical ms-2 text-primary-custom"></i>عرض كل الخدمات</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2" href="intensive-care.html"><i class="fa-solid fa-heart-pulse ms-2 text-danger"></i>العناية المركزة</a></li>
+                            <li><a class="dropdown-item py-2" href="maternity.html"><i class="fa-solid fa-baby ms-2 text-secondary-custom"></i>النساء والتوليد</a></li>
+                            <li><a class="dropdown-item py-2" href="cardiology.html"><i class="fa-solid fa-heartbeat ms-2 text-primary-custom"></i>مركز جراحة القلب</a></li>
+                            <li><a class="dropdown-item py-2" href="emergency.html"><i class="fa-solid fa-truck-medical ms-2 text-danger"></i>الطوارئ والإسعاف</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item"><a class="nav-link" href="#doctors">الأطباء</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#patients">المرضى</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog">المدونة</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#appointment">حجز موعد</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Buttons -->
+            <div class="d-none d-lg-flex gap-3 ms-2" data-aos="fade-right" data-aos-delay="200">
+                <a href="tel:1234" class="btn bg-danger-custom rounded-pill fw-bold px-4 shadow-sm d-flex align-items-center gap-2 nav-action-btn border-0">
+                    <span class="small tracking-wide">طوارئ: 1234</span>
+                    <i class="fa-solid fa-phone-volume text-white bg-white bg-opacity-25 p-2 rounded-circle"></i>
+                </a>
+                <a href="tel:9200XX2XX" class="btn btn-primary-custom rounded-pill fw-bold px-4 shadow-sm d-flex align-items-center gap-2 nav-action-btn">
+                    <span class="small tracking-wide">اتصل بنا</span>
+                    <i class="fa-solid fa-headset text-white bg-white bg-opacity-25 p-2 rounded-circle"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container position-relative z-1">
+            <h1 class="hero-title mb-4" data-aos="zoom-in" data-aos-duration="1000">
+                مرحباً بكم في مستشفى الأمل
+                <br>
+                <!-- Typing Effect Container -->
+                <span class="fs-1 text-secondary-custom" id="typing-text"></span><span class="cursor"></span>
+            </h1>
+            <div class="d-flex justify-content-center gap-3 mt-5" data-aos="fade-up" data-aos-delay="400">
+                <a href="#appointment" class="btn btn-secondary-custom btn-lg rounded-pill px-5 fw-bold shadow">احجز موعداً</a>
+                <a href="#doctors" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold shadow border-2">تعرف على أطبائنا</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Bar -->
+    <div class="container">
+        <div class="trust-bar" data-aos="fade-up" data-aos-delay="200">
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3 border-end trust-item">
+                    <i class="fa-solid fa-award fs-1 text-secondary-custom mb-3"></i>
+                    <h4 class="fw-bold mb-1">اعتمادات</h4>
+                    <p class="text-muted small mb-0">دولية ومحلية</p>
+                </div>
+                <div class="col-6 col-md-3 border-end trust-item">
+                    <i class="fa-solid fa-users fs-1 text-primary-custom mb-3"></i>
+                    <h4 class="fw-bold mb-1">+10,000</h4>
+                    <p class="text-muted small mb-0">مريض معالج</p>
+                </div>
+                <div class="col-6 col-md-3 border-end trust-item">
+                    <i class="fa-solid fa-clock fs-1 text-secondary-custom mb-3"></i>
+                    <h4 class="fw-bold mb-1">24/7</h4>
+                    <p class="text-muted small mb-0">طوارئ</p>
+                </div>
+                <div class="col-6 col-md-3 trust-item">
+                    <i class="fa-solid fa-user-doctor fs-1 text-primary-custom mb-3"></i>
+                    <h4 class="fw-bold mb-1">+50</h4>
+                    <p class="text-muted small mb-0">طبيب استشاري</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section (With Flip Cards) -->
+    <section id="services" class="py-5 mt-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-down">
+                <h2 class="fw-bold text-primary-custom mb-2">خدماتنا الطبية</h2>
+                <div class="bg-secondary-custom mx-auto rounded" style="width: 80px; height: 4px;"></div>
+                <p class="text-muted mt-3">نقدم رعاية صحية متكاملة بأحدث المعايير الطبية العالمية</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Service 1 -->
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="العناية المركزة">
+                                <div class="flip-card-front-content">
+                                    <h4 class="fw-bold text-primary-custom mb-2">العناية المركزة</h4>
+                                    <p class="text-muted small">مرر المؤشر لمعرفة المزيد عن خدمات العناية الفائقة لدينا.</p>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <i class="fa-solid fa-heart-pulse fs-1 mb-3"></i>
+                                <h4 class="fw-bold mb-3">العناية المركزة</h4>
+                                <p class="small lh-lg">
+                                    تتضمن فريقاً من الخبراء لاستخدام أحدث التقنيات والمعدات الطبية للحفاظ على استقرار الحالة الصحية وتوفير العناية الفائقة على مدار الساعة.
+                                </p>
+                                <a href="intensive-care.html" class="btn btn-outline-light rounded-pill btn-sm mt-3 px-4 btn-3d">تفاصيل الخدمة</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://images.unsplash.com/photo-1584516150909-c43483ee7932?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="النساء والتوليد">
+                                <div class="flip-card-front-content">
+                                    <h4 class="fw-bold text-primary-custom mb-2">النساء والتوليد</h4>
+                                    <p class="text-muted small">مرر المؤشر لمعرفة المزيد عن قسم النساء والتوليد.</p>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <i class="fa-solid fa-baby fs-1 mb-3"></i>
+                                <h4 class="fw-bold mb-3">النساء والتوليد</h4>
+                                <p class="small lh-lg">
+                                    نسعى للتميز في أداء الرعاية الصحية المخصصة للمرأة في كافة المراحل العمرية وتوفير الرعاية الفائقة للأم والجنين بأعلى معايير الجودة.
+                                </p>
+                                <a href="maternity.html" class="btn btn-outline-light rounded-pill btn-sm mt-3 px-4 btn-3d">تفاصيل الخدمة</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="مركز جراحة القلب">
+                                <div class="flip-card-front-content">
+                                    <h4 class="fw-bold text-primary-custom mb-2">مركز جراحة القلب</h4>
+                                    <p class="text-muted small">مرر المؤشر لمعرفة المزيد عن جراحات القلب المتقدمة.</p>
+                                </div>
+                            </div>
+                            <div class="flip-card-back">
+                                <i class="fa-solid fa-heartbeat fs-1 mb-3"></i>
+                                <h4 class="fw-bold mb-3">مركز جراحة القلب</h4>
+                                <p class="small lh-lg">
+                                    مجهز بأحدث التقنيات والكوادر الطبية لضمان تقديم مستوى الخدمات والاهتمام للمرضى وعلاج جميع أنواع أمراض وجراحات القلب.
+                                </p>
+                                <a href="cardiology.html" class="btn btn-outline-light rounded-pill btn-sm mt-3 px-4 btn-3d">تفاصيل الخدمة</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="cta-section" data-aos="fade-up">
+        <div class="container">
+            <h2 class="display-5 fw-bolder mb-4 text-shadow">صحتك، هي مستقبلنا</h2>
+            <a href="#appointment" class="btn btn-secondary-custom btn-lg rounded-pill px-5 fw-bold shadow-lg mt-3" data-aos="zoom-in" data-aos-delay="200">احجز فحصاً شاملاً</a>
+        </div>
+    </section>
+
+    <!-- Testimonials & Contact Section -->
+    <section class="py-5 bg-white" id="appointment">
+        <div class="container py-5">
+            <div class="row g-5">
+                
+                <!-- Testimonials -->
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="mb-5">
+                        <h2 class="fw-bold text-primary-custom mb-2">الشهادات والتجارب</h2>
+                        <div class="bg-secondary-custom rounded" style="width: 60px; height: 4px;"></div>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Patient" class="testimonial-img shadow-sm">
+                                <h5 class="fw-bold text-primary-custom">أشكر الطاقم الطبي</h5>
+                                <p class="text-muted small mb-0">تعاون مثمر ورعاية طبية لا مثيل لها، كل التقدير للطاقم الطبي على مجهوداتهم العظيمة.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Patient" class="testimonial-img shadow-sm">
+                                <h5 class="fw-bold text-primary-custom">تجربة ممتازة!</h5>
+                                <p class="text-muted small mb-0">تعامل احترافي وراقي جداً من لحظة الدخول حتى الخروج. أنصح الجميع بمستشفى الأمل.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="Patient" class="testimonial-img shadow-sm">
+                                <h5 class="fw-bold text-primary-custom">رعاية فائقة</h5>
+                                <p class="text-muted small mb-0">مستوى الرعاية والنظافة في المستشفى استثنائي. الكادر التمريضي متجاوب دائماً.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Patient" class="testimonial-img shadow-sm">
+                                <h5 class="fw-bold text-primary-custom">احترافية عالية</h5>
+                                <p class="text-muted small mb-0">أطباء على أعلى مستوى من الكفاءة، شرحوا لي حالتي بالتفصيل. شكراً لكم.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="col-lg-6" id="contact" data-aos="fade-right">
+                    <div class="contact-form-wrapper">
+                        <h3 class="fw-bold text-primary-custom text-center mb-1">احجز موعدك الآن</h3>
+                        <p class="text-center text-muted mb-4">فريقنا الطبي جاهز لاستقبالك</p>
+                        
+                        <form action="#" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control bg-light" placeholder="الاسم الأول" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control bg-light" placeholder="الاسم الأخير" required>
+                                </div>
+                                <div class="col-12">
+                                    <input type="email" class="form-control bg-light" placeholder="البريد الإلكتروني" required>
+                                </div>
+                                <div class="col-12">
+                                    <input type="tel" class="form-control bg-light" placeholder="رقم الهاتف" required>
+                                </div>
+                                <div class="col-12">
+                                    <select class="form-select bg-light text-muted" required>
+                                        <option value="" disabled selected>اختر التخصص الطبي</option>
+                                        <option value="1">العناية المركزة</option>
+                                        <option value="2">النساء والتوليد</option>
+                                        <option value="3">جراحة القلب</option>
+                                        <option value="4">الطوارئ والإسعاف</option>
+                                        <option value="5">أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-secondary-custom btn-lg w-100 rounded-pill fw-bold shadow-sm">
+                                        تأكيد الحجز
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <!-- Brand -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <i class="fa-solid fa-heart-pulse fs-2 text-secondary-custom"></i>
+                        <span class="fs-3 fw-bold text-white">الأمل</span>
+                    </div>
+                    <p class="small lh-lg pe-lg-4 text-gray-400">
+                        مستشفى الأمل، الرعاية الصحية الأفضل لك ولعائلتك. نحن هنا لضمان صحتك وسلامتك بأحدث التقنيات وأفضل الكوادر الطبية على مستوى المنطقة.
+                    </p>
+                </div>
+                
+                <!-- Links -->
+                <div class="col-lg-2 col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="text-secondary-custom fw-bold mb-4">روابط سريعة</h5>
+                    <ul class="list-unstyled small lh-lg">
+                        <li><a href="#"><i class="fa-solid fa-angle-left ms-2 small"></i>الرئيسية</a></li>
+                        <li><a href="#services"><i class="fa-solid fa-angle-left ms-2 small"></i>الخدمات</a></li>
+                        <li><a href="#doctors"><i class="fa-solid fa-angle-left ms-2 small"></i>الأطباء</a></li>
+                        <li><a href="#blog"><i class="fa-solid fa-angle-left ms-2 small"></i>المدونة</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div class="col-lg-2 col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="text-secondary-custom fw-bold mb-4">خدماتنا</h5>
+                    <ul class="list-unstyled small lh-lg">
+                        <li><a href="#"><i class="fa-solid fa-angle-left ms-2 small"></i>العناية المركزة</a></li>
+                        <li><a href="#"><i class="fa-solid fa-angle-left ms-2 small"></i>النساء والتوليد</a></li>
+                        <li><a href="#"><i class="fa-solid fa-angle-left ms-2 small"></i>جراحة القلب</a></li>
+                        <li><a href="#"><i class="fa-solid fa-angle-left ms-2 small"></i>الطوارئ 24/7</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div class="col-lg-4 col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <h5 class="text-secondary-custom fw-bold mb-4">تواصل معنا</h5>
+                    <ul class="list-unstyled small lh-lg mb-4">
+                        <li class="mb-3 d-flex align-items-center"><i class="fa-solid fa-location-dot text-secondary-custom me-2 ms-2 fs-5"></i> المملكة العربية السعودية</li>
+                        <li class="mb-3 d-flex align-items-center"><i class="fa-solid fa-phone text-secondary-custom me-2 ms-2 fs-5"></i> 9200 XX2XX</li>
+                        <li class="mb-3 d-flex align-items-center"><i class="fa-solid fa-envelope text-secondary-custom me-2 ms-2 fs-5"></i> info@hopehospital.com</li>
+                    </ul>
+                    
+                    <!-- Social Media -->
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-top border-secondary pt-4 text-center small text-gray-500">
+                <p class="mb-0">&copy; 2024 مستشفى الأمل. جميع الحقوق محفوظة. تم التصميم باحترافية.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize AOS Animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+
+        // Typing Effect Script
+        const textsToType = [
+            "رعايتكم هي أولويتنا", 
+            "أفضل رعاية طبية لعائلتك", 
+            "نحن هنا من أجل صحتك"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById("typing-text");
+
+        function typeWriter() {
+            const currentText = textsToType[textIndex];
+            
+            if (isDeleting) {
+                // Delete characters
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                // Type characters
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            // Set typing speed
+            let typeSpeed = isDeleting ? 40 : 80;
+
+            // If word is completely typed
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000; // Wait 2 seconds before deleting
+                isDeleting = true;
+            } 
+            // If word is completely deleted
+            else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % textsToType.length; // Move to next word
+                typeSpeed = 500; // Wait half a second before typing next
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        // Start typing effect after DOM is loaded
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(typeWriter, 1000); // Start after 1s delay
+        });
+    </script>
+</body>
+</html>
